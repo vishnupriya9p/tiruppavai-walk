@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margazhi walk</title>
+<meta name="claude:search" content="An illustrated watercolour walk through the thirty pasurams of Andal's Tiruppavai for the month of Margazhi. Each day opens a new stop along the Kaveri, with the Tamil verse, IAST, an English explanation, a recording and, at special stops, something to do such as making sweet pongal. Friends join Andal until everyone reaches Srirangam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238f2a20'/%3E%3Cpath d='M6 20q10 9 20 0z' fill='%23f0b83c'/%3E%3Cpath d='M16 19q-6-6 0-14 6 8 0 14z' fill='%23fbf4e2'/%3E%3C/svg%3E">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+@font-face{font-family:Kavi;src:url(fonts/kavivanar-tamil.woff2);unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:Kavi;src:url(fonts/kavivanar-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Tiro;src:url(fonts/tiro-tamil.woff2);unicode-range:U+0B80-0BFF,U+0964-0965,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:Tiro;src:url(fonts/tiro-latin-ext.woff2);unicode-range:U+0100-02AF,U+0300-036F,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:Tiro;src:url(fonts/tiro-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--ink:#2f1c2a;--leaf:#ecd99b;--leaf2:#dcc47c;--kaavi:#8f2a20;--night:#2b3466;--lime:#fbf4e2;--gold:#f0b83c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--leaf);color:var(--ink);font:17px/1.55 Tiro,"Tamil MN","Nirmala UI",serif;color-scheme:light}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(480px,39vw,600px);grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+#scene{position:relative;overflow:hidden;background:var(--night)}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{position:absolute;left:20px;top:14px;margin:0;font:400 30px/1.1 Kavi,Tiro,serif;color:var(--lime);text-shadow:0 1px 10px #1c2450aa,0 0 2px #1c245088}
+#go{position:absolute;inset:auto 16px 16px;display:flex;justify-content:space-between;gap:12px;align-items:end;pointer-events:none}
+#go button{pointer-events:auto;min-height:48px;padding:8px 18px;border:0;border-radius:4px 22px 4px 22px;background:var(--lime);box-shadow:0 2px 0 #0003;line-height:1.25}
+#next{background:var(--gold)!important}
+#go button:disabled{background:#e9dfc8e6!important;color:#5d4a52;cursor:default}
+#back:disabled{visibility:hidden}
+
+nav{grid-column:1;background:var(--kaavi);border-top:7px solid var(--lime);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+#path{position:relative;height:78px;width:1364px;margin:0 auto}
+#path svg{position:absolute;inset:0}
+#path button{isolation:isolate;position:absolute;top:0;width:44px;height:78px;border:0;background:none;color:var(--lime);padding:48px 0 0;font-size:15px;line-height:1}
+#path button[aria-disabled=true]{color:#e8b9a8;cursor:default}
+#path button::before{content:"";position:absolute;left:17px;top:21px;width:10px;height:10px;border-radius:50%;background:currentColor}
+#path button.act::before{border-radius:50% 0;width:14px;height:14px;left:15px;top:19px;background:var(--gold)}
+#path button.act[aria-disabled=true]::before{background:#d99a6a}
+#path button[aria-current]{color:var(--kaavi)}
+#path button[aria-current]::after{content:"";position:absolute;inset:44px 7px 8px;border-radius:12px;background:var(--gold);z-index:-1}
+#path button[aria-current]::before{background:var(--lime);box-shadow:0 0 0 5px var(--gold)}
+
+aside{grid-row:1/3;grid-column:2;overflow-y:auto;padding:26px 28px 40px;background:repeating-linear-gradient(1deg,#0000 0 9px,#a8873a1c 9px 10px,#0000 10px 23px,#fff6d428 23px 25px),linear-gradient(90deg,var(--leaf2),var(--leaf) 9%,var(--leaf) 88%,var(--leaf2));border-left:7px solid var(--kaavi)}
+h2{font:400 38px/1.2 Kavi,Tiro,serif;margin:0 0 2px;color:var(--kaavi);text-wrap:balance}
+.sub{margin:0}
+.when{margin:0 0 16px;color:#5f4438}
+#do{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:10px 16px;border:0;border-radius:4px 24px 4px 24px;background:var(--kaavi);color:var(--lime);font-size:18px;line-height:1.3}
+#do[hidden]{display:none}#do:hover{background:#a33327}
+#friend{margin:-6px 0 16px}#friend:empty{display:none}
+#play{aspect-ratio:16/9;background:var(--night);border-radius:4px;overflow:hidden;display:grid}
+#play iframe{border:0;width:100%;height:100%}
+#play a{place-self:center;color:var(--lime);padding:14px 20px;text-align:center;font-size:18px}
+#mean{margin:18px 0 16px}#mean p{margin:0 0 12px}
+#verse{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:9px 20px;padding-top:16px;border-top:2px solid #8f2a2055;line-height:1.5}
+#verse span{padding-left:.9em;text-indent:-.9em;overflow-wrap:break-word}
+#verse [lang=ta]{font-size:17.5px}
+#src{margin:22px 0 0;font-size:14px;line-height:1.45;color:#5f4438}#src a{color:inherit}
+#said{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 16px;background:var(--lime);border-radius:4px 18px 4px 18px;opacity:0;transition:opacity .3s;pointer-events:none}
+#said.on{opacity:1}
+
+#about{position:absolute;right:16px;top:14px;min-height:44px;padding:6px 18px;border:0;border-radius:4px 20px 4px 20px;background:var(--lime)}
+#intro{width:min(620px,calc(100vw - 24px))}#intro canvas{display:block;width:100%}
+#intro h2{margin:0 0 8px;font-size:31px}#intro p{margin:0 0 12px}#intro .foot{padding-bottom:0}#intro .row{position:sticky;bottom:0;padding:10px 0 14px;background:var(--leaf)}
+
+dialog{border:0;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--leaf);color:inherit;border-top:10px solid var(--kaavi);border-bottom:10px solid var(--kaavi);border-radius:3px}
+dialog::backdrop{background:#1c2148cc}
+#stage{position:relative;aspect-ratio:720/440;background:#d8c28a;cursor:pointer;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;animation:wet .7s ease-out}
+@keyframes wet{from{opacity:0}}
+.foot{padding:14px 20px 16px}
+.foot h3{font:400 26px/1.2 Kavi,Tiro,serif;color:var(--kaavi);margin:0 0 4px}
+#tell{margin:0 0 12px;min-height:1.55em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row button{min-height:48px;padding:8px 20px;border:0;border-radius:4px 22px 4px 22px;background:var(--kaavi);color:var(--lime)}
+.row #shut{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #8f2a2077}
+
+@media (max-width:940px){
+main{display:block;height:auto}
+#scene{height:min(60vh,540px);height:min(60svh,540px)}
+aside{border-left:0;border-top:7px solid var(--lime);padding:22px 20px 48px;overflow:visible}
+aside>*{max-width:620px;margin-inline:auto!important}
+h1{font-size:25px;left:16px}
+#scene{background:var(--lime)}#view{height:calc(100% - 66px)}#go{inset:auto 12px 9px}#go button{padding:8px 14px;font-size:16px}
+h2{font-size:33px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="scene" aria-label="The walk along the Kaveri">
+    <canvas id="view" role="img"></canvas>
+    <h1>Margazhi walk</h1>
+    <button id="about">About</button>
+    <p id="said" role="status"></p>
+    <div id="go"><button id="back">Walk back</button><button id="next">Walk on</button></div>
+  </section>
+  <nav aria-label="Thirty days of Margazhi"><div id="path"></div></nav>
+  <aside>
+    <h2 id="ta" lang="ta"></h2>
+    <p class="sub" id="en"></p>
+    <p class="when" id="when"></p>
+    <button id="do"></button>
+    <p id="friend"></p>
+    <div id="play"></div>
+    <div id="mean"></div>
+    <div id="verse"></div>
+    <p id="src">English summarised from the commentary of Srimath Andavan Sri Gopaladesika Mahadesikan, translated by C.G. Balaji (<a href="https://www.sadagopan.org" target="_blank" rel="noopener">sadagopan.org</a>). IAST by Sunder Kidambi (<a href="https://www.prapatti.com" target="_blank" rel="noopener">prapatti.com</a>). Recording by Devotional TV.</p>
+  </aside>
+</main>
+<dialog id="intro" aria-labelledby="ititle">
+  <div id="portrait"></div>
+  <div class="foot">
+    <h2 id="ititle">Andal and the Tiruppavai</h2>
+    <p>Andal was born in the temple garden at Srivilliputhur, among the tulasi plants, and was the daughter of the poet-saint Periyalvar. She is an incarnation of Bhudevi, Mother Earth, one of Vishnu's consorts. She vowed to marry no one but Sri Ranganatha, the form of Vishnu worshipped at Srirangam. She wore his garlands before they were offered to him, and he loved them all the more for it.</p>
+    <p>Margazhi is the month when the sun moves through Sagittarius (Dhanus), from about mid-December to mid-January. In the Bhagavad Gita, Sri Krishna says, “Of all the months, I am Margashirsha.”</p>
+    <p>Imagining herself as one of Krishna's cowherd girls, Andal takes a vow with her friends. For the whole month they will rise before dawn, bathe in the river, give up small luxuries and sing to Krishna. Her thirty verses about it are the Tiruppavai. The girls wake one another, wake Krishna, and offer their prayers to him.</p>
+    <p>One verse opens each day. Walk with Andal along the Kaveri to Srirangam.</p>
+    <div class="row"><button id="begin">Walk with Andal</button></div>
+  </div>
+</dialog>
+<dialog id="act" aria-labelledby="atitle">
+  <div id="stage"></div>
+  <div class="foot"><h3 id="atitle"></h3><p id="tell" role="status"></p><div class="row"><button id="step"></button><button id="shut">Back to the walk</button></div></div>
+</dialog>
+<script src="data.js"></script>
+<script src="paint.js"></script>
+<script src="activities.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
